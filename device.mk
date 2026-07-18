@@ -1,3 +1,6 @@
+$(call inherit-product, device/samsung/pxa1908-common/pxa1908-common.mk)
+
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 # The gps config appropriate for this device
@@ -54,7 +57,7 @@ PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/etc/audio_policy.conf:system/etc/audio_policy.conf
 
 # NFC
-PRODUCTS_PACKAGES += \
+PRODUCT_PACKAGES += \
 	Tag \
 	com.android.nfc_extras \
 	libnfc_nci_jni \

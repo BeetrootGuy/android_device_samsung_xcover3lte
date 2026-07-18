@@ -10,22 +10,17 @@ TARGET_BOARD_PLATFORM_GPU := vivante-gc700
 TARGET_SOC := pxa1908
 
 # inherit from the proprietary version
+-include device/samsung/pxa1908-common/BoardConfigCommon.mk
 -include vendor/samsung/xcover3lte/BoardConfigVendor.mk
 
 # Architecture/Bootloader
-TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-a
-TARGET_CPU_VARIANT := cortex-a53
-TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_ABI2 :=
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_VARIANT := cortex-a53.a57
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
 
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv7-a-neon
-TARGET_2ND_CPU_VARIANT := cortex-a53.a57
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-
-TARGET_PREFER_32_BIT := true
+TARGET_PREFER_32_BIT_APPS := true
 TARGET_CPU_SMP := true
 TARGET_NO_BOOTLOADER := true
 ARCH_ARM_HAVE_TLS_REGISTER := true
@@ -90,16 +85,16 @@ TARGET_KERNEL_SOURCE := kernel/samsung/xcover3lte
 TARGET_KERNEL_CONFIG := pxa1908_xcover3lte_eur_defconfig
 #TARGET_PREBUILT_KERNEL := device/samsung/xcover3lte/kernel
 TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_HEADER_ARCH := arm64
+TARGET_KERNEL_HEADER_ARCH := arm
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
-KERNEL_TOOLCHAIN := prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.8/bin/
+KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.8/bin/
 
 # Init
 TARGET_PROVIDES_INIT_TARGET_RC := true
 
 # Kernel
 BOARD_CUSTOM_BOOTIMG_MK := device/samsung/xcover3lte/custom_mkbootimg.mk
-BOARD_CUSTOM_MKBOOTIMG := device/samsung/xcover3lte/tools/pxa-mkbootimg
+BOARD_CUSTOM_MKBOOTIMG = $(HOST_OUT_EXECUTABLES)/pxa-mkbootimg
 TARGET_CUSTOM_DTBTOOL := device/samsung/xcover3lte/tools/pxa1908-dtbTool
 BOARD_KERNEL_CMDLINE := 
 BOARD_KERNEL_BASE := 0x10000000
@@ -109,7 +104,12 @@ BOARD_KERNEL_PREBUILT_DT := true
 TARGET_PREBUILT_DT := device/samsung/xcover3lte/dt.img
 BOARD_DTBTOOL_ARGS :=
 BOARD_MKBOOTIMG_ARGS := --signature device/samsung/xcover3lte/boot.img-signature --unknown 0x3000000
+BOARD_MKRECOVERYIMG_ARGS := --signature device/samsung/xcover3lte/boot.img-signature
 BOARD_UBOOT_ARGS := -A arm64 -O linux -T kernel -C gzip -a 01000000 -e 01000000 -n "pxa1928dkb linux"
+# TARGET_BOOT_ROOT_OUT := $(PRODUCT_OUT)/root
+# boot_uncompressed_ramdisk := $(PRODUCT_OUT)/ramdisk-boot.cpio
+# boot_ramdisk := $(PRODUCT_OUT)/ramdisk-boot.cpio.gz
+# boot_kernel := $(PRODUCT_OUT)/kernel
 
 
 # Malloc
@@ -140,16 +140,15 @@ BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_HAS_NO_MISC_PARTITION := true
 BOARD_HAS_NO_SELECT_BUTTON := true
 
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x01000000
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x01000000
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 0x60000000
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 0x15b400000
+BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 5825888256
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_UMS_LUNFILE := "/sys/class/android_usb/android0/f_mass_storage/lun/file"
 
 # TWRP
 TARGET_RECOVERY_FSTAB := device/samsung/xcover3lte/recovery.fstab
-RECOVERY_VARIANT := twrp
 TW_THEME := portrait_mdpi
 RECOVERY_SDCARD_ON_DATA := true
 RECOVERY_GRAPHICS_USE_LINELENGTH := true
@@ -177,3 +176,6 @@ BOARD_USES_HWCOMPOSER := true
 # Wifi
 BOARD_WLAN_VENDOR := MRVL
 MRVL_WIRELESS_DAEMON_API := true
+
+# Build a full standalone recovery image instead of a boot.img diff patch
+BOARD_USES_FULL_RECOVERY_IMAGE := true

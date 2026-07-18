@@ -18,7 +18,7 @@ PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/boot/root/init.pxa1908.usb.rc:root/init.pxa1908.usb.rc \
 	$(LOCAL_PATH)/boot/root/init_bsp.pxa1908.rc:root/init_bsp.pxa1908.rc \
 	$(LOCAL_PATH)/boot/root/init_bsp.pxa1908.tel.rc:root/init_bsp.pxa1908.tel.rc \
-	$(LOCAL_PATH)/boot/root/ueventd.pxa1908.rc:root:ueventd.pxa1908.rc 
+	$(LOCAL_PATH)/boot/root/ueventd.pxa1908.rc:root/ueventd.pxa1908.rc 
 
 ## Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := xcover3lte
